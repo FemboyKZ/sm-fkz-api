@@ -49,7 +49,13 @@ float     g_chatStreamStart;      // engine time the in-flight poll was opened
 int       g_chatParseFailures;    // consecutive replies we could not read
 Handle    g_chatRetryTimer = INVALID_HANDLE;
 bool      g_crossChatMuted[MAXPLAYERS + 1];
-Cookie    g_crossChatCookie;    // persists the per-player mute toggle
+Cookie    g_crossChatCookie;                    // persists the per-player mute toggle
+StringMap g_crossChatHidden[MAXPLAYERS + 1];    // game or SteamID64 -> the player's name when muted
+Database  g_prefsDb;                            // null until its table exists
+
+// As the API names them.
+char      gC_ChatGames[][]     = { "csgo", "counterstrike2" };
+char      gC_ChatGameNames[][] = { "CS:GO", "CS2" };
 
 char      g_cachedHostname[256];
 char      g_cachedVersion[256];

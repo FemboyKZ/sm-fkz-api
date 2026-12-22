@@ -63,6 +63,12 @@ public void OnClientCookiesCached(int client)
         LoadCrossChatPref(client);
 }
 
+public void OnClientAuthorized(int client, const char[] auth)
+{
+    if (!IsFakeClient(client))
+        LoadCrossChatHidden(client);
+}
+
 public void OnClientDisconnect(int client)
 {
     if (!IsFakeClient(client))
@@ -82,6 +88,7 @@ public void OnClientDisconnect(int client)
 
     g_connectTime[client]    = 0.0;
     g_crossChatMuted[client] = false;
+    delete g_crossChatHidden[client];
     ResetGokzData(client);
     ResetModePlaytimeDeltas(client);
     g_lastModeSample[client] = 0.0;

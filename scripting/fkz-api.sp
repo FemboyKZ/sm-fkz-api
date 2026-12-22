@@ -53,6 +53,8 @@ public Plugin myinfo =
 #include "fkz-api/payload.sp"
 #include "fkz-api/http.sp"
 #include "fkz-api/report.sp"
+#include "fkz-api/prefs.sp"
+#include "fkz-api/menu.sp"
 #include "fkz-api/chat.sp"
 #include "fkz-api/events.sp"
 #include "fkz-api/natives.sp"
